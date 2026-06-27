@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: vigilnet-aml-api
+    env: docker
+    dockerfilePath: Dockerfile
+    plan: starter # Starter plan or higher is required for persistent disks on Render
+    healthCheckPath: /health
+    startCommand: uvicorn online.api:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: PORT
+        value: 8005
+      - key: MODEL_DIR
+        value: /app/models
+      - key: DATA_DIR
+        value: /app/data/processed
+    disk:
+      name: processed-data
+      mountPath: /app/data/processed
+      sizeGB: 10
